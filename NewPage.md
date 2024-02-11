@@ -1,89 +1,83 @@
-# LogoComponent
+LogoComponent is a React component that displays a logo and title in a container. It is primarily designed for use in client-facing applications. This component is created using the React library and includes styles defined using the Aphrodite library.
 
-LogoComponent is a React component that renders a logo with a title. It is designed for use by developers in their React applications.
-
-## Installation
-
-To use LogoComponent in your project, you need to have React and Aphrodite installed. You can install them using npm or yarn.
-
-```shell
-npm install react
-npm install aphrodite
-```
-
-or
-
-```shell
-yarn add react
-yarn add aphrodite
-```
-
-## Usage
-
-Once you have React and Aphrodite installed, you can import and use LogoComponent in your code.
+To use the LogoComponent, you will need to import the necessary libraries and stylesheets. Here is an example of how to import the LogoComponent:
 
 ```javascript
 import React from 'react';
 import { Row } from 'simple-flexbox';
 import { StyleSheet, css } from 'aphrodite';
-import LogoComponent from './LogoComponent';
-
-// ... your code ...
-
-function App() {
-    return (
-        <LogoComponent
-            active={true}
-            imgName="/path/to/image"
-            title="My Logo"
-        />
-    );
-}
-
-export default App;
 ```
 
-## Props
-
-LogoComponent accepts the following props:
-
-- `active` (boolean): Indicates whether the logo is active or not. Default is `false`.
-- `imgName` (string): The path to the image file for the logo.
-- `title` (string): The title of the logo.
-
-## Styling
-
-LogoComponent uses Aphrodite for styling. Here are the available styles that can be customized:
-
-- `title` (object): Styling for the title text.
-- `activeBar` (object): Styling for the active bar.
-- `activeContainer` (object): Styling for the active container.
-- `activeTitle` (object): Styling for the active title.
-- `container` (object): Styling for the container.
-
-Styles can be customized by providing your own StyleSheet.create object and passing it as a prop to the component.
+The LogoComponent styles are defined using the StyleSheet.create() method from the Aphrodite library. These styles define the appearance and behavior of the LogoComponent. Here is an example of the styles used in the LogoComponent:
 
 ```javascript
 const styles = StyleSheet.create({
-    // ... your custom styles ...
+    title: {
+        fontFamily: 'Muli',
+        fontStyle: 'normal',
+        fontWeight: 'bold',
+        fontSize: 19,
+        lineHeight: '24px',
+        letterSpacing: '0.4px',
+        color: '#A4A6B3',
+        opacity: 0.7,
+        marginLeft: 12
+    },
+    activeBar: {
+        height: 56,
+        width: 3,
+        backgroundColor: '#DDE2FF',
+        position: 'absolute',
+        left: 0
+    },
+    activeContainer: {
+        backgroundColor: 'rgba(221,226,255, 0.08)'
+    },
+    activeTitle: {
+        color: '#DDE2FF'
+    },
+    container: {
+        height: 56,
+        cursor: 'pointer',
+        ':hover': {
+            backgroundColor: 'rgba(221,226,255, 0.08)'
+        },
+        paddingLeft: 32,
+        paddingRight: 32
+    }
 });
+```
 
-function App() {
+The LogoComponent function is the main function that returns the JSX (HTML-like) markup for the component. It accepts props such as `active`, `imgName`, `image`, and `title`. Here is an example of the LogoComponent function:
+
+```javascript
+function LogoComponent(props) {
+    const { active, imgName, image, title, ...otherProps } = props;
     return (
-        <LogoComponent
-            active={true}
-            imgName="/path/to/image"
-            title="My Logo"
-            customStyles={styles}
-        />
+        <Row className={css(styles.container, active && styles.activeContainer)} horizontal="center" vertical="center" {...otherProps}>
+            <img height="24" width="24" src={imgName} />
+            <span className={css(styles.title, active && styles.activeTitle)}>{title}</span>
+        </Row>
     );
 }
 ```
 
-## Contributing
+The LogoComponent function returns a Row component from the simple-flexbox library. The Row component is used to align the logo and title horizontally in the container. The className prop is used to specify the styles to apply to the container based on the active prop. The logo image is displayed using the `<img>` tag, and the title is displayed using the `<span>` tag. The active prop is used to determine whether to apply active styles to the container and title.
 
-If you find any issues with LogoComponent or have suggestions for improvements, feel free to contribute by submitting a pull request or creating an issue on GitHub.
+To use the LogoComponent in your client-facing application, simply import it and include it in your JSX markup. Here is an example of how to use the LogoComponent:
 
-## License
+```javascript
+import LogoComponent from './LogoComponent';
 
-LogoComponent is open source and released under the MIT License. You can find the source code and license information on [GitHub](https://github.com/your/repo).
+function MyApp() {
+    return (
+        <div>
+            <LogoComponent active imgName="logo.png" title="My Logo" />
+        </div>
+    );
+}
+```
+
+In the example above, the LogoComponent is imported, and then used within the JSX markup of the `MyApp` component. The `active` prop is set to `true`, indicating that the active styles should be applied to the LogoComponent. The `imgName` prop specifies the path to the logo image file, and the `title` prop specifies the title to display with the logo.
+
+Overall, the LogoComponent is a versatile component that can be used to display a logo and title in a client-facing application. It is customizable and can be styled using the Aphrodite library.
